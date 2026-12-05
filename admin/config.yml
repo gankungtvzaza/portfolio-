@@ -1,7 +1,7 @@
 # ===== แก้บรรทัดนี้บรรทัดเดียว: ใส่ชื่อ GitHub ของคุณ/ชื่อที่เก็บโค้ด =====
 backend:
   name: github
-  repo: ชื่อผู้ใช้GitHub/ชื่อrepo
+  repo: gankungtvzaza/portfolio-
   branch: main
 
 media_folder: uploads
