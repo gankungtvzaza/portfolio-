@@ -1,0 +1,34 @@
+# ===== แก้บรรทัดนี้บรรทัดเดียว: ใส่ชื่อ GitHub ของคุณ/ชื่อที่เก็บโค้ด =====
+backend:
+  name: github
+  repo: ชื่อผู้ใช้GitHub/ชื่อrepo
+  branch: main
+
+media_folder: uploads
+public_folder: /uploads
+locale: th
+
+collections:
+  - name: portfolio
+    label: ผลงาน
+    files:
+      - name: works
+        label: รายการผลงานทั้งหมด
+        file: data/works.json
+        fields:
+          - label: ผลงาน
+            name: works
+            widget: list
+            label_singular: ผลงาน
+            summary: "{{fields.title}}"
+            fields:
+              - { label: ชื่อผลงาน, name: title, widget: string }
+              - { label: ระดับของผลงาน, name: level, widget: string, required: false }
+              - { label: วัน เดือน ปี ของเกียรติบัตร, name: date, widget: string, required: false }
+              - { label: รายละเอียด, name: desc, widget: text, required: false }
+              - { label: รูปปก, name: cover, widget: image, required: false }
+              - label: รูปภาพเพิ่มเติม
+                name: images
+                widget: list
+                required: false
+                field: { label: รูป, name: image, widget: image }

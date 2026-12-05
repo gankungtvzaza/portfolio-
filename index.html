@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผลงานของเพิ่มเติม กษิตภรณ์ เกิดโอภาศ</title>
+<meta name="description" content="รวมผลงานและเกียรติบัตรของ กษิตภรณ์ เกิดโอภาศ">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&family=Kanit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f5;--card:#fff;--tx:#222;--mut:#777;--ac:#c2410c;--bd:#e7e2da}
+:root[data-theme="dark"]{--bg:#2d3040;--card:#393d51;--tx:#eceaf3;--mut:#b6b4c8;--ac:#f2b38a;--bd:#50556d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Prompt',system-ui,sans-serif;line-height:1.6}
+header{padding:40px 20px 16px;max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:0;font-weight:600}
+.sub{color:var(--mut);font-weight:300;margin:0}
+main{max-width:1000px;margin:auto;padding:12px 20px 60px}
+.grid{columns:220px;column-gap:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;cursor:pointer;break-inside:avoid;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s,border-color .15s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 26px rgba(0,0,0,.25);border-color:var(--ac)}
+.card img{width:100%;height:auto;display:block}
+.card .ph{height:140px;background:var(--bd)}
+.card h3{margin:0;padding:14px 16px 40px;font-family:'Kanit','Prompt',system-ui,sans-serif;font-size:1.35rem;font-weight:500;line-height:1.35}
+.card .go{position:absolute;right:16px;bottom:12px;font-size:.85rem;color:var(--mut)}
+.card:hover .go{color:var(--ac)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px}
+.sw{position:relative;width:62px;height:32px;border-radius:16px;padding:0;background:#f3d98b;transition:background .2s}
+.sw .knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.sw.on{background:#6a74a8}.sw.on .knob{transform:translateX(30px);background:#2d3040}
+.back{margin-bottom:16px}
+.detail h2{margin:0 0 8px;font-family:'Kanit','Prompt',sans-serif;font-size:1.8rem}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.meta span{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:3px 14px;font-size:.9rem}
+.detail p{white-space:pre-wrap;color:var(--mut);margin:0 0 20px}
+.gal{position:relative}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;min-height:200px}
+.slide img{max-width:100%;max-height:75vh;display:block;border-radius:8px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;padding:0;z-index:2;opacity:.9}
+.nav.l{left:8px}.nav.r{right:8px}
+.cnt{text-align:center;color:var(--mut);font-size:.85rem;margin:6px 0 14px}
+.msg{color:var(--mut);text-align:center;padding:40px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>ผลงานของเพิ่มเติม กษิตภรณ์ เกิดโอภาศ</h1><p class="sub">รวมผลงาน</p></div>
+  <button id="themeBtn" class="sw" role="switch" aria-label="สลับโหมดสว่าง/มืด"><span class="knob">☀️</span></button>
+</header>
+<main><div id="list"></div><div id="detail" class="detail hide"></div></main>
+<script>
+(function(){
+var works=[],$=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function img(src,alt){var i=el('img');i.src=src;i.alt=alt||'';i.loading='lazy';return i}
+
+function renderList(){
+  var box=$('list');box.textContent='';
+  if(!works.length){box.appendChild(el('div','msg','ยังไม่มีผลงาน'));return}
+  var g=el('div','grid');
+  works.forEach(function(w,n){
+    var c=el('div','card');
+    c.appendChild(w.cover?img(w.cover,w.title):el('div','ph'));
+    c.appendChild(el('h3','',w.title));
+    c.appendChild(el('small','go','แตะเพื่อดูรายละเอียด'));
+    c.onclick=function(){openDetail(n)};
+    g.appendChild(c);
+  });
+  box.appendChild(g);
+}
+function openDetail(n){
+  var w=works[n];if(!w)return;
+  history.replaceState(null,'','#w'+n);
+  $('list').classList.add('hide');
+  var d=$('detail');d.textContent='';d.classList.remove('hide');
+  var b=el('button','back','← กลับหน้าแรก');b.onclick=showList;d.appendChild(b);
+  d.appendChild(el('h2','',w.title));
+  if(w.level||w.date){var m=el('div','meta');
+    if(w.level)m.appendChild(el('span','','ระดับ: '+w.level));
+    if(w.date)m.appendChild(el('span','','เกียรติบัตร: '+w.date));
+    d.appendChild(m)}
+  if(w.desc)d.appendChild(el('p','',w.desc));
+  var imgs=(w.images||[]).filter(Boolean);
+  if(imgs.length){
+    var g=el('div','gal'),st=el('div','strip');
+    imgs.forEach(function(s){var sl=el('div','slide');sl.appendChild(img(s,w.title));st.appendChild(sl)});
+    var cnt=el('div','cnt','1 / '+imgs.length);
+    st.onscroll=function(){cnt.textContent=(Math.round(st.scrollLeft/(st.clientWidth+12))+1)+' / '+imgs.length};
+    g.appendChild(st);
+    if(imgs.length>1){
+      var l=el('button','nav l','‹'),r=el('button','nav r','›');
+      l.onclick=function(){st.scrollBy({left:-(st.clientWidth+12),behavior:'smooth'})};
+      r.onclick=function(){st.scrollBy({left:st.clientWidth+12,behavior:'smooth'})};
+      g.appendChild(l);g.appendChild(r);
+    }
+    d.appendChild(g);d.appendChild(cnt);
+  }
+  window.scrollTo(0,0);
+}
+function showList(){history.replaceState(null,'','#');$('detail').classList.add('hide');$('list').classList.remove('hide')}
+
+(function(){
+  var r=document.documentElement,b=$('themeBtn'),cur=null;
+  try{cur=localStorage.getItem('theme')}catch(e){}
+  if(cur!=='dark'&&cur!=='light')cur=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  function apply(){r.setAttribute('data-theme',cur);b.classList.toggle('on',cur==='dark');b.setAttribute('aria-checked',cur==='dark');b.firstChild.textContent=cur==='dark'?'🌙':'☀️'}
+  apply();
+  b.onclick=function(){cur=cur==='dark'?'light':'dark';apply();try{localStorage.setItem('theme',cur)}catch(e){}};
+})();
+
+fetch('data/works.json?'+Date.now()).then(function(r){return r.json()}).then(function(j){
+  works=((j&&j.works)||[]).slice().reverse(); /* ผลงานใหม่ขึ้นก่อน */
+  renderList();
+  var m=/^#w(\d+)$/.exec(location.hash);if(m)openDetail(+m[1]);
+}).catch(function(){$('list').appendChild(el('div','msg','โหลดผลงานไม่สำเร็จ'))});
+})();
+</script>
+</body>
+</html>
