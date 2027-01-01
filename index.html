@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ผลงานของเพิ่มเติม กษิตภรณ์ เกิดโอภาศ</title>
+<title>ผลงานเพิ่มเติมของ กษิตภรณ์ เกิดโอภาศ</title>
 <meta name="description" content="รวมผลงานและเกียรติบัตรของ กษิตภรณ์ เกิดโอภาศ">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&family=Kanit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -40,26 +40,30 @@ button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bd);
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
 .meta span{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:3px 14px;font-size:.9rem}
 .gal{position:relative;margin-bottom:8px}
-.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;margin:0}
-.stage{aspect-ratio:16/10;background:var(--stage);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex}
+.stage{position:relative;aspect-ratio:16/10;background:var(--stage);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex}
 .stage img,.stage video,.stage iframe{width:100%;height:100%;object-fit:contain;border:0;display:block}
-.stage img{cursor:zoom-in}
+.stage.zm{cursor:zoom-in}
+.zh{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:3px 10px;border-radius:999px;pointer-events:none}
 .slide figcaption{text-align:center;color:var(--mut);font-size:.92rem;padding:8px 6px 0;min-height:1.2em}
-.nav{position:absolute;top:34%;width:40px;height:40px;border-radius:50%;padding:0;z-index:2;opacity:.92}
-.nav.l{left:8px}.nav.r{right:8px}
-.cnt{text-align:center;color:var(--mut);font-size:.85rem;margin:4px 0 18px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin:8px 0 20px}
+.nv{width:46px;height:46px;border-radius:50%;padding:0;font-size:1.3rem;line-height:1}
+.cnt{text-align:center;color:var(--mut);font-size:.9rem;min-width:56px;margin:0}
+.ctl+.sec,.cnt+.sec{margin-top:0}
 .sec{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin:0 0 14px}
 .sec h4{margin:0 0 6px;font-family:'Kanit','Prompt',sans-serif;color:var(--ac);font-size:1.1rem;font-weight:500}
 .sec p{margin:0;white-space:pre-wrap}
 .msg{color:var(--mut);text-align:center;padding:40px 0}
 .hide{display:none}
 .ov{position:fixed;inset:0;background:rgba(10,10,20,.88);z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:16px}
-.ov img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:6px}
+.ov img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:6px;touch-action:pinch-zoom}
 .ov .cp{color:#ddd;margin-top:10px;text-align:center;max-width:800px}
 .ov .x{position:absolute;top:14px;right:16px;font-size:1.3rem;padding:4px 12px}
-.ov .pv,.ov .nx{position:absolute;top:50%;width:44px;height:44px;border-radius:50%;padding:0;transform:translateY(-50%)}
-.ov .pv{left:12px}.ov .nx{right:12px}
+.ov .pv,.ov .nx{position:absolute;bottom:16px;width:46px;height:46px;border-radius:50%;padding:0}
+.ov .pv{left:calc(50% - 64px)}.ov .nx{left:calc(50% + 18px)}
+.ov .cp{margin-bottom:64px;min-height:1.4em}
 .pf{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:26px 24px;max-width:460px;width:100%;max-height:88vh;overflow:auto;position:relative}
 .pf .ph{width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px}
 .pf h2{margin:0;text-align:center;font-family:'Kanit','Prompt',sans-serif}
@@ -74,7 +78,7 @@ button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bd);
 </head>
 <body>
 <header>
-  <div><h1>ผลงานของเพิ่มเติม กษิตภรณ์ เกิดโอภาศ</h1><p class="sub">รวมผลงาน</p></div>
+  <div><h1>ผลงานเพิ่มเติมของ กษิตภรณ์ เกิดโอภาศ</h1><p class="sub">รวมผลงาน</p></div>
   <div class="tools">
     <button id="pfBtn" class="hide">👤 ข้อมูลประจำตัว</button>
     <button id="themeBtn" class="sw" role="switch" aria-label="สลับโหมดสว่าง/มืด"><span class="knob">☀️</span></button>
@@ -139,6 +143,8 @@ function lightbox(list,start){
   ov.appendChild(im);ov.appendChild(cp);
   if(list.length>1){var p=el('button','pv','‹'),n=el('button','nx','›');p.onclick=function(e){e.stopPropagation();go(-1)};n.onclick=function(e){e.stopPropagation();go(1)};ov.appendChild(p);ov.appendChild(n)}
   ov.onclick=function(e){if(e.target===ov)close()};
+  var tx=null;ov.addEventListener('touchstart',function(e){tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  ov.addEventListener('touchend',function(e){if(tx===null||list.length<2)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(dx<0?1:-1);tx=null},{passive:true});
   document.addEventListener('keydown',key);document.body.style.overflow='hidden';
   show();document.body.appendChild(ov);
 }
@@ -166,20 +172,21 @@ function openDetail(n){
       var f=el('figure','slide'),sg=el('div','stage');
       if(x.yt){var fr=el('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+x.yt;fr.allowFullscreen=true;fr.loading='lazy';fr.setAttribute('allow','accelerometer; encrypted-media; picture-in-picture; fullscreen');sg.appendChild(fr)}
       else if(isVid(x.src)){var v=el('video');v.src=x.src;v.controls=true;v.playsInline=true;v.preload='metadata';sg.appendChild(v)}
-      else{var im=el('img');im.src=x.src;im.alt=x.cap||w.title;im.loading='lazy';im.title='กดเพื่อดูรูปใหญ่';
-        im.onclick=function(){lightbox(imgs,imgs.indexOf(x))};sg.appendChild(im)}
+      else{var im=el('img');im.src=x.src;im.alt=x.cap||w.title;im.loading='lazy';
+        sg.className+=' zm';sg.appendChild(im);sg.appendChild(el('span','zh','🔍 แตะเพื่อขยาย'));
+        sg.onclick=function(){lightbox(imgs,imgs.indexOf(x))}}
       f.appendChild(sg);f.appendChild(el('figcaption','',x.cap));st.appendChild(f);
     });
     var cnt=el('div','cnt','1 / '+md.length);
     st.onscroll=function(){cnt.textContent=(Math.round(st.scrollLeft/(st.clientWidth+12))+1)+' / '+md.length};
-    g.appendChild(st);
+    g.appendChild(st);d.appendChild(g);
     if(md.length>1){
-      var l=el('button','nav l','‹'),r=el('button','nav r','›');
+      var ctl=el('div','ctl'),l=el('button','nv','‹'),r=el('button','nv','›');
+      l.setAttribute('aria-label','รูปก่อนหน้า');r.setAttribute('aria-label','รูปถัดไป');
       l.onclick=function(){st.scrollBy({left:-(st.clientWidth+12),behavior:'smooth'})};
       r.onclick=function(){st.scrollBy({left:st.clientWidth+12,behavior:'smooth'})};
-      g.appendChild(l);g.appendChild(r);
-    }
-    d.appendChild(g);if(md.length>1)d.appendChild(cnt);else d.appendChild(el('div','cnt',''));
+      ctl.appendChild(l);ctl.appendChild(cnt);ctl.appendChild(r);d.appendChild(ctl);
+    }else d.appendChild(el('div','ctl'));
   }
   SEC.forEach(function(s){
     if(!has(w[s[0]]))return;
