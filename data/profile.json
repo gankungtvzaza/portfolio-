@@ -1,9 +1,14 @@
 {
   "name": "กษิตภรณ์ เกิดโอภาศ",
   "nickname": "กัน",
-  "photo": "",
+  "photo": "/uploads/สกรีนช็อต 2026-09-26 090459.png",
   "role": "มัธยมศึกษาปีที่ 6",
   "school": "โรงเรียนพิชัย",
   "bio": "",
-  "contacts": []
+  "contacts": [
+    {
+      "label": "Gmail",
+      "value": "gankungtvzaza@gmail.com"
+    }
+  ]
 }
