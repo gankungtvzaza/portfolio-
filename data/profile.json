@@ -1,1 +1,14 @@
-{"name":"กษิตภรณ์ เกิดโอภาศ","nickname":"","photo":"","role":"","school":"","bio":"","contacts":[]}
+{
+  "name": "กษิตภรณ์ เกิดโอภาศ",
+  "nickname": "กัน",
+  "photo": "",
+  "role": "มัธยมศึกษาปีที่ 6",
+  "school": "โรงเรียนพิชัย",
+  "bio": "ทำวันนี้ให้ดีกว่าเมื่อวาน",
+  "contacts": [
+    {
+      "label": "Gmail",
+      "value": "gankungtvzaza@gmail.com"
+    }
+  ]
+}
