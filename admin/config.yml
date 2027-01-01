@@ -1,4 +1,3 @@
-# ===== แก้บรรทัดนี้บรรทัดเดียว: ใส่ชื่อ GitHub ของคุณ/ชื่อที่เก็บโค้ด =====
 backend:
   name: github
   repo: gankungtvzaza/portfolio-
@@ -10,10 +9,10 @@ locale: th
 
 collections:
   - name: portfolio
-    label: ผลงาน
+    label: จัดการเว็บ
     files:
       - name: works
-        label: รายการผลงานทั้งหมด
+        label: ผลงานทั้งหมด
         file: data/works.json
         fields:
           - label: ผลงาน
@@ -23,12 +22,43 @@ collections:
             summary: "{{fields.title}}"
             fields:
               - { label: ชื่อผลงาน, name: title, widget: string }
+              - { label: คำอธิบายสั้นๆ 1 บรรทัด (ขึ้นใต้ชื่อบนการ์ด), name: summary, widget: string, required: false }
+              - { label: หมวดหมู่, name: category, widget: select, options: [รางวัล, โครงงาน, กิจกรรม], required: false, hint: "ใช้กรองที่หน้าแรก ถ้าไม่เลือกจะแสดงเฉพาะในหมวด ทั้งหมด" }
               - { label: ระดับของผลงาน, name: level, widget: string, required: false }
               - { label: วัน เดือน ปี ของเกียรติบัตร, name: date, widget: string, required: false }
-              - { label: รายละเอียด, name: desc, widget: text, required: false }
-              - { label: รูปปก, name: cover, widget: image, required: false }
-              - label: รูปภาพเพิ่มเติม
-                name: images
+              - { label: รูปปก (ใช้บนการ์ดหน้าแรก), name: cover, widget: image, required: false }
+              - { label: ปัญหา, name: problem, widget: text, required: false, hint: "ไม่กรอก = ไม่แสดงหัวข้อนี้" }
+              - { label: สิ่งที่ทำเอง, name: did, widget: text, required: false, hint: "ไม่กรอก = ไม่แสดงหัวข้อนี้" }
+              - { label: เครื่องมือ, name: tools, widget: text, required: false, hint: "ไม่กรอก = ไม่แสดงหัวข้อนี้" }
+              - { label: ผลที่ได้, name: result, widget: text, required: false, hint: "ไม่กรอก = ไม่แสดงหัวข้อนี้" }
+              - { label: รายละเอียดเพิ่มเติม (ถ้ามี), name: desc, widget: text, required: false }
+              - label: รูป / วิดีโอ
+                name: media
                 widget: list
                 required: false
-                field: { label: รูป, name: image, widget: image }
+                label_singular: รูปหรือวิดีโอ
+                summary: "{{fields.caption}}"
+                fields:
+                  - { label: ไฟล์รูปหรือวิดีโอ (วิดีโอควรไม่เกิน 25 MB), name: file, widget: file, required: false }
+                  - { label: หรือวางลิงก์ YouTube (ถ้าวิดีโอใหญ่), name: youtube, widget: string, required: false }
+                  - { label: คำบรรยายใต้รูป/วิดีโอ, name: caption, widget: string, required: false }
+
+      - name: profile
+        label: ข้อมูลประจำตัว
+        file: data/profile.json
+        fields:
+          - { label: ชื่อ-นามสกุล, name: name, widget: string, required: false }
+          - { label: ชื่อเล่น, name: nickname, widget: string, required: false }
+          - { label: รูปถ่าย, name: photo, widget: image, required: false }
+          - { label: ตำแหน่ง/สถานะ (เช่น นักเรียน ม.5), name: role, widget: string, required: false }
+          - { label: โรงเรียน/สถานศึกษา, name: school, widget: string, required: false }
+          - { label: แนะนำตัวสั้นๆ, name: bio, widget: text, required: false }
+          - label: ช่องทางติดต่อ
+            name: contacts
+            widget: list
+            required: false
+            label_singular: ช่องทางติดต่อ
+            summary: "{{fields.label}}"
+            fields:
+              - { label: ชื่อช่องทาง (เช่น อีเมล, LINE, โทร), name: label, widget: string }
+              - { label: ข้อมูล (เช่น อีเมล หรือเบอร์), name: value, widget: string }
